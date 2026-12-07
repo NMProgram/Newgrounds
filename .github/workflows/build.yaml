@@ -30,7 +30,9 @@ jobs:
 
       - name: Install Dependencies
         working-directory: ./Frontend
-        run: npm ci
+        run: |
+          npm install
+          npm ci
 
       - name: Build Frontend
         working-directory: ./Frontend
@@ -59,9 +61,7 @@ jobs:
 
       - name: Lint Frontend
         working-directory: ./Frontend
-        run: |
-          npm install eslint
-          npm run lint
+        run: npm run lint
 
   test-backend:
     needs: lint-backend
