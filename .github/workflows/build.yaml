@@ -40,12 +40,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: ./Frontend
       - uses: actions/setup-node@v7
         with:
           node-version: 26.x
 
       - name: Install Dependencies
-        working-directory: ./Frontend
         run: npm ci
 
       - name: Build Frontend
