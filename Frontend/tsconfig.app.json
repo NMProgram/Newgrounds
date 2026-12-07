@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "noEmit": true, // needed to import TS
+    "allowImportingTsExtensions": true, // allow importing TS/TSX files
+    "jsx": "react-jsx", // allow React JSX elements
+    "outDir": "dist", // set output dir to dist for build results
+    "allowJs": false, // never allow JS imports
+  },
+  "include": ["src"]
+}
