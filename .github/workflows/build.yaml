@@ -59,12 +59,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Linter
-        run: npm install eslint
-
       - name: Lint Frontend
         working-directory: ./Frontend
-        run: npm run lint
+        run: |
+          npm install eslint
+          npm run lint
 
   test-backend:
     needs: lint-backend
