@@ -91,9 +91,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Run Playwright Tests
+      - name: Install dependency
         working-directory: ./Frontend
         run: |
-          npx playwright install
-          npx playwright install-deps
-          npm test
+          npm ci
+          npx playwright install --with-deps
+
+      - name: Run Tests
+        working-directory: ./Frontend
+        run: npm test
