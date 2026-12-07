@@ -19,8 +19,6 @@ jobs:
       
       - name: Build Backend
         run: dotnet build Newgrounds.slnx -c Release --no-restore
-      
-      - name: Lint Backend
   
   build-frontend:
     runs-on: ubuntu-latest
