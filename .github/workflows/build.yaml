@@ -11,8 +11,7 @@ jobs:
       - name: Install .NET
         uses: actions/setup-dotnet@v6
       
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
       - name: Restore Packages
         run: dotnet restore Newgrounds.slnx
@@ -36,3 +35,29 @@ jobs:
       - name: Build Frontend
         working-directory: ./Frontend
         run: npm run build
+  
+  lint-backend:
+    needs: build-backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      
+      - name: Lint Backend
+        run: >
+          dotnet format Newgrounds.slnx 
+          --severity info 
+          -v diag 
+          --verify-no-changes
+  
+  lint-frontend:
+    needs: build-frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint Frontend
+        working-directory: ./Frontend
+        run: npm run lint
+
