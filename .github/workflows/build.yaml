@@ -93,4 +93,6 @@ jobs:
 
       - name: Run Playwright Tests
         working-directory: ./Frontend
-        run: npm test
+        run: |
+          npm install playwright
+          npm test
