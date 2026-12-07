@@ -62,7 +62,7 @@ jobs:
       - name: Lint Frontend
         working-directory: ./Frontend
         run: |
-          npm install eslint
+          npm ci
           npm run lint
 
   test-backend:
