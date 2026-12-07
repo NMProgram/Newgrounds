@@ -39,25 +39,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          path: './Frontend'
-
-      - name: Install Node
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.x
-          cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci
+        working-directory: ./Frontend
+        run: |
+          npm install
+          npm ci
+          npm run build
+          npm run lint
+          npm test
       
-      - name: Build Frontend
-        run: npm run build --if-present
+      # - name: Build Frontend
+      #   run: npm run build --if-present
 
-      - name: Lint Frontend
-        run: npm run lint --if-present
+      # - name: Lint Frontend
+      #   run: npm run lint --if-present
       
-      - name: Run Playwright Tests
-        run: npm test
+      # - name: Run Playwright Tests
+      #   run: npm test
