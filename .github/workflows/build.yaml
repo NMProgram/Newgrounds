@@ -39,16 +39,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          path: './Frontend'
+
       - name: Install Node
         uses: actions/setup-node@v7
         with:
           node-version: 26.x
           cache: 'npm'
-      
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          path: './Frontend'
 
       - name: Install Dependencies
         run: npm ci
