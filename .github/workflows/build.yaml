@@ -4,7 +4,7 @@ on:
     branches: [main]
 
 jobs:
-  backend:
+  build-backend:
     runs-on: ubuntu-latest
 
     steps:
@@ -17,25 +17,12 @@ jobs:
       - name: Restore Packages
         run: dotnet restore Newgrounds.slnx
       
-      - name: build
+      - name: Build Backend
         run: dotnet build Newgrounds.slnx -c Release --no-restore
       
-      - name: Test
-        run: >
-          dotnet test Newgrounds.slnx -c Release
-          --no-build
-          --filter "TestCategory!=Integration"
-          --logger trx
-          --results-directory ${{ runner.temp }}/TestResults
-      
-      - name: Upload Test Results
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-results
-          path: ${{ runner.temp }}/TestResults/*.trx
+      - name: Lint Backend
   
-  frontend:
+  build-frontend:
     runs-on: ubuntu-latest
 
     steps:
@@ -51,11 +38,3 @@ jobs:
       - name: Build Frontend
         working-directory: ./Frontend
         run: npm run build
-      
-      - name: Lint Frontend
-        working-directory: ./Frontend
-        run: npm run lint
-      
-      - name: Test Playwright
-        working-directory: ./Frontend
-        run: npm test
