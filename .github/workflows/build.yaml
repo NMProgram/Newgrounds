@@ -40,22 +40,22 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-        with:
-          path: ./Frontend
       - uses: actions/setup-node@v7
         with:
           node-version: 26.x
 
       - name: Install Dependencies
-        run: |
-          npm install
-          npm ci
+        working-directory: ./Frontend
+        run: npm ci
 
       - name: Build Frontend
+        working-directory: ./Frontend
         run: npm run build
       
       - name: Lint Frontend
+        working-directory: ./Frontend
         run: npm run lint
       
       - name: Test Playwright
+        working-directory: ./Frontend
         run: npm test
