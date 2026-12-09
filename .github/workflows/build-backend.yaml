@@ -4,7 +4,7 @@ on:
     branches: [main]
 
 jobs:
-  build-backend:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -12,46 +12,48 @@ jobs:
         uses: actions/setup-dotnet@v6
       
       - uses: actions/checkout@v7
+        with:
+          path: ${{ github.workspace }}/Backend
+
 
       - name: Restore Packages
-        working-directory: ./Backend
         run: dotnet restore Newgrounds.slnx
       
-      - name: Build Backend
-        working-directory: ./Backend
+      - name: Build
         run: dotnet build Newgrounds.slnx -c Release --no-restore
   
-  lint-backend:
-    needs: build-backend
+  lint:
+    needs: build
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: ${{ github.workspace }}/Backend
       
-      - name: Lint Backend
-        working-directory: ./Backend
+      - name: Lint
         run: >
           dotnet format Newgrounds.slnx 
           --severity info 
           -v diag 
           --verify-no-changes
 
-  test-backend:
-    needs: lint-backend
+  test:
+    needs: lint
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          path: ${{ github.workspace }}/Backend
 
-      - name: Unit Test
-        working-directory: ./Backend
+      - name: Run Unit Tests
         run: >
           dotnet test Newgrounds.slnx
           --filter "TestCategory!=Integration"
           --logger html
       
-      - name: Integration Test
-        working-directory: ./Backend
+      - name: Run Integration Tests
         run: >
           dotnet test Newgrounds.slnx
           --filter "TestCategory=Integration"

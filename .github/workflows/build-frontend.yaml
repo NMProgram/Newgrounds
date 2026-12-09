@@ -4,7 +4,7 @@ on:
     branches: [main]
 
 jobs:
-  build-frontend:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,25 +19,25 @@ jobs:
           npm install
           npm ci
 
-      - name: Build Frontend
+      - name: Build
         working-directory: ./Frontend
         run: npm run build
   
-  lint-frontend:
-    needs: build-frontend
+  lint:
+    needs: build
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
 
-      - name: Lint Frontend
+      - name: Lint
         working-directory: ./Frontend
         run: |
           npm ci
           npm run lint
   
-  test-frontend:
-    needs: lint-frontend
+  test:
+    needs: lint
     runs-on: ubuntu-latest
 
     container:
