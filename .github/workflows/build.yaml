@@ -14,9 +14,11 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Restore Packages
+        working-directory: ./Backend
         run: dotnet restore Newgrounds.slnx
       
       - name: Build Backend
+        working-directory: ./Backend
         run: dotnet build Newgrounds.slnx -c Release --no-restore
   
   build-frontend:
@@ -46,6 +48,7 @@ jobs:
       - uses: actions/checkout@v7
       
       - name: Lint Backend
+        working-directory: ./Backend
         run: >
           dotnet format Newgrounds.slnx 
           --severity info 
@@ -73,12 +76,14 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Unit Test
+        working-directory: ./Backend
         run: >
           dotnet test Newgrounds.slnx
           --filter "TestCategory!=Integration"
           --logger html
       
       - name: Integration Test
+        working-directory: ./Backend
         run: >
           dotnet test Newgrounds.slnx
           --filter "TestCategory=Integration"
