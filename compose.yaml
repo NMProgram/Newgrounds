@@ -1,0 +1,18 @@
+services:
+
+  backend:
+    env_file: .env
+    build:
+      context: ./Backend
+      dockerfile: ./Dockerfile
+    container_name: backend
+    ports:
+      - ${DOTNET_PORT}:8080
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: ./Dockerfile.dev
+    container_name: frontend
+    ports:
+      - ${VITE_PORT}:5173
