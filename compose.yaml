@@ -1,5 +1,23 @@
 services:
 
+  db:
+    image: postgres:alpine
+    container_name: ng-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME}
+    ports:
+      - ${DB_PORT}:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ng-data:/var/lib/postgresql
+    
   backend:
     env_file: .env
     build:
@@ -8,6 +26,9 @@ services:
     container_name: backend
     ports:
       - ${DOTNET_PORT}:8080
+    depends_on:
+      db:
+        condition: service_healthy
 
   frontend:
     build:
@@ -16,3 +37,6 @@ services:
     container_name: frontend
     ports:
       - ${VITE_PORT}:5173
+
+volumes:
+  ng-data:
