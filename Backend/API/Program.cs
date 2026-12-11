@@ -1,6 +1,12 @@
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+internal class Program
+{
+    private static void Main(string[] args)
+    {
+        WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+        WebApplication app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+        app.MapGet("/", () => "Hello World!");
 
-app.Run();
+        app.Run();
+    }
+}
