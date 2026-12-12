@@ -45,6 +45,14 @@ jobs:
       - name: Build Solution
         working-directory: ./Backend
         run: dotnet build --no-restore
+      
+      - name: Run Unit Tests
+        working-directory: ./Backend
+        run: >
+          dotnet test
+          --filter "TestCategory!=Integration"
+          --logger html
+          --results-directory TestResults
 
   test:
     needs: build-backend
@@ -52,13 +60,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-
-      - name: Run Unit Tests
-        working-directory: ./Backend
-        run: >
-          dotnet test Newgrounds.slnx
-          --filter "TestCategory!=Integration"
-          --logger html
       
       - name: Run Integration Tests
         working-directory: ./Backend
