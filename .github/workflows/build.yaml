@@ -114,15 +114,17 @@ jobs:
     needs: build-frontend
     runs-on: macos-latest
 
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
       
       - name: Install Playwright
         working-directory: ./Frontend
-        run: |
-          npm ci
-          npx playwright install --with-deps
+        run: npm ci
       
       - name: Run Playwright Tests
         working-directory: ./Frontend
