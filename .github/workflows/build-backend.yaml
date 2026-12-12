@@ -65,9 +65,7 @@ jobs:
 
       - name: Install Dependencies
         working-directory: ./Frontend
-        run: |
-          npm install
-          npm ci
+        run: npm ci
         
       - name: Run ESLint
         working-directory: ./Frontend
