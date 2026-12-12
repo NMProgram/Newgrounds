@@ -54,6 +54,12 @@ jobs:
           --filter "TestCategory=Unit"
           --logger html
           --results-directory TestResults
+      
+      - name: Upload Test Results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          path: ./TestResults
   
   build-frontend:
     needs: install
@@ -98,6 +104,12 @@ jobs:
           --results-directory TestResults
         background: true
       
+      - name: Upload Endpoint Test Results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          path: ./TestResults
+      
       - name: Install Playwright
         working-directory: ./Frontend
         run: |
@@ -107,21 +119,11 @@ jobs:
       - name: Run Playwright Tests
         working-directory: ./Frontend
         run: npm test
-  
-  upload:
-    needs: integrate
-    runs-on: ubuntu-latest
-    
-    if: ${{ failure() }}
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v7
-    
-    - name: Upload All Artifacts
-      uses: actions/upload-artifact@v7
-      with:
-        path: |
-          ./TestResults
-          ./test-results
-          ./playwright-report
-          ./dist
+      
+      - name: Upload Playwright Test Results
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          path: |
+            ./test-results
+            ./playwright-report
