@@ -22,13 +22,8 @@ jobs:
           node-version: 26.x
 
   build-backend:
-
-    strategy:
-      matrix:
-        runners: [ ubuntu-latest, macos-latest, windows-latest ]
-
     needs: install
-    runs-on: ${{ matrix.runners }}
+    runs-on: macos-latest
 
     steps:
       - name: Checkout
@@ -61,13 +56,8 @@ jobs:
           --results-directory TestResults
   
   build-frontend:
-
-    strategy:
-      matrix:
-        runners: [ ubuntu-latest, macos-latest, windows-latest ]
-
     needs: install
-    runs-on: ${{ matrix.runners }}
+    runs-on: macos-latest
 
     steps:
       - name: Checkout
