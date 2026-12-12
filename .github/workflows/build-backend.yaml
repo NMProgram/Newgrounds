@@ -50,6 +50,7 @@ jobs:
         working-directory: ./Backend
         run: >
           dotnet test
+          --no-build
           --filter "TestCategory!=Integration"
           --logger html
           --results-directory TestResults
