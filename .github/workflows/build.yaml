@@ -112,7 +112,7 @@ jobs:
 
   integrate-frontend:
     needs: build-frontend
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     container:
       image: mcr.microsoft.com/playwright:v1.66.0-noble
