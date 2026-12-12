@@ -86,7 +86,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
       
       - name: Run Endpoint Tests
         working-directory: ./Backend
@@ -95,3 +96,12 @@ jobs:
           --filter "TestCategory=Endpoint"
           --logger html
           --results-directory TestResults
+        background: true
+      
+      - name: Install Playwright
+        working-directory: ./Frontend
+        run: npx playwright install --with-deps
+      
+      - name: Run Playwright Tests
+        working-directory: ./Frontend
+        run: npm test
