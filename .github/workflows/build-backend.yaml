@@ -51,7 +51,7 @@ jobs:
         run: >
           dotnet test
           --no-build
-          --filter "TestCategory!=Integration"
+          --filter "TestCategory=Unit"
           --logger html
           --results-directory TestResults
   
@@ -81,16 +81,21 @@ jobs:
         run: npm run jest
 
 
-  test:
-    needs: build-backend
+  integrate:
+    needs: [build-backend, build-frontend]
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
       
-      - name: Run Integration Tests
+      - name: Run Endpoint Tests
         working-directory: ./Backend
         run: >
           dotnet test
-          --filter "TestCategory=Integration"
+          --filter "TestCategory=Endpoint"
           --logger html
+          --results-directory TestResults
+      
+      - name: Run Playwright Tests
+        working-directory: ./Frontend
+        run: npm test
