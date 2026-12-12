@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint . && editorconfig-checker",
     "preview": "vite preview",
-    "test": "npx playwright test"
+    "jest": "jest ./tests/jest",
+    "test": "npx playwright test ./tests/playwright"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -29,8 +30,12 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "ts-jest": "^29.4.15",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.4.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
   }
 }
