@@ -63,7 +63,7 @@ jobs:
   
   build-frontend:
     needs: install
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
