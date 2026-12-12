@@ -85,6 +85,10 @@ jobs:
     needs: [build-backend, build-frontend]
     runs-on: ubuntu-latest
 
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001
+
     steps:
       - uses: actions/checkout@v7
       
@@ -95,7 +99,7 @@ jobs:
           --filter "TestCategory=Endpoint"
           --logger html
           --results-directory TestResults
-      
+
       - name: Run Playwright Tests
         working-directory: ./Frontend
         run: npm test
