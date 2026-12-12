@@ -26,6 +26,10 @@ services:
     container_name: backend
     ports:
       - ${DOTNET_PORT}:8080
+    develop:
+      watch:
+        - action: rebuild
+          path: ./Backend
     depends_on:
       db:
         condition: service_healthy
@@ -37,6 +41,10 @@ services:
     container_name: frontend
     ports:
       - ${VITE_PORT}:5173
+    develop:
+      watch:
+        - action: rebuild
+          path: ./Frontend
 
 volumes:
   ng-data:
