@@ -134,3 +134,4 @@ jobs:
           ./TestResults
           ./test-results
           ./playwright-report
+          ./dist
