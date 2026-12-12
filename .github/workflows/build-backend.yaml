@@ -100,7 +100,9 @@ jobs:
       
       - name: Install Playwright
         working-directory: ./Frontend
-        run: npx playwright install --with-deps
+        run: |
+          npx playwright install --with-deps
+          npm ci
       
       - name: Run Playwright Tests
         working-directory: ./Frontend
