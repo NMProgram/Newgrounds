@@ -61,22 +61,22 @@ jobs:
 
     steps:
       - name: Install Dependencies
-        working-directory: ./Frontend
+        working-directory: Frontend
         run: |
           npm install
           npm ci
         
       - name: Run ESLint
-        working-directory: ./Frontend
+        working-directory: Frontend
         run: npm run lint
         background: true
 
       - name: Build Project
-        working-directory: ./Frontend
+        working-directory: Frontend
         run: npm run build
 
       - name: Run Unit Tests
-        working-directory: ./Frontend
+        working-directory: Frontend
         run: npm run jest
 
 
