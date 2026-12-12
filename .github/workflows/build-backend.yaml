@@ -54,6 +54,31 @@ jobs:
           --filter "TestCategory!=Integration"
           --logger html
           --results-directory TestResults
+  
+  build-frontend:
+    needs: install
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install Dependencies
+        working-directory: ./Frontend
+        run: |
+          npm install
+          npm ci
+        
+      - name: Run ESLint
+        working-directory: ./Frontend
+        run: npm run lint
+        background: true
+
+      - name: Build Project
+        working-directory: ./Frontend
+        run: npm run build
+
+      - name: Run Unit Tests
+        working-directory: ./Frontend
+        run: npm run jest
+
 
   test:
     needs: build-backend
@@ -65,6 +90,6 @@ jobs:
       - name: Run Integration Tests
         working-directory: ./Backend
         run: >
-          dotnet test Newgrounds.slnx
+          dotnet test
           --filter "TestCategory=Integration"
           --logger html
