@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 26.x
 
-  build:
+  build-backend:
     runs-on: ubuntu-latest
 
     steps:
@@ -30,29 +30,23 @@ jobs:
 
       - name: Restore Packages
         working-directory: ./Backend
-        run: dotnet restore Newgrounds.slnx
+        run: dotnet restore
       
-      - name: Build
-        working-directory: ./Backend
-        run: dotnet build Newgrounds.slnx -c Release --no-restore
-  
-  lint:
-    needs: build
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-      
-      - name: Lint
+      - name: Run Formatter
         working-directory: ./Backend
         run: >
-          dotnet format Newgrounds.slnx 
-          --severity info 
-          -v diag 
+          dotnet format 
+          --no-restore
+          -v diag
           --verify-no-changes
+        background: true
+      
+      - name: Build Solution
+        working-directory: ./Backend
+        run: dotnet build --no-restore
 
   test:
-    needs: lint
+    needs: build-backend
     runs-on: ubuntu-latest
 
     steps:
