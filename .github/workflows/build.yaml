@@ -79,7 +79,9 @@ jobs:
       
       - name: Run Frontend Linting
         working-directory: ./Frontend
-        run: npm run lint 1>&2
+        run: |
+          npm ci
+          npm run lint 1>&2
       
       - name: Run Backend Linting
         if: ${{ always() }}
