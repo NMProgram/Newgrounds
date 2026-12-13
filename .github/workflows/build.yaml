@@ -5,7 +5,7 @@ on:
 
 jobs:
   install:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
@@ -23,7 +23,7 @@ jobs:
 
   build-backend:
     needs: install
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
