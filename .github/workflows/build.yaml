@@ -1,0 +1,129 @@
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+
+  build-backend:
+    needs: install
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Restore Packages
+        working-directory: ./Backend
+        run: dotnet restore
+      
+      - name: Build Solution
+        working-directory: ./Backend
+        run: dotnet build --no-restore
+      
+      - name: Run Unit Tests
+        working-directory: ./Backend
+        run: >
+          dotnet test
+          --no-build
+          --filter "TestCategory=Unit"
+          1>&2
+  
+  build-frontend:
+    needs: install
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Dependencies
+        working-directory: ./Frontend
+        run: npm ci
+
+      - name: Build Project
+        working-directory: ./Frontend
+        run: npm run build
+
+      - name: Run Unit Tests
+        working-directory: ./Frontend
+        run: npm run jest
+
+  lint:
+    needs: install
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: read
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      
+      - name: Run Frontend Linting
+        working-directory: ./Frontend
+        run: |
+          npm ci
+          npm run lint 1>&2
+      
+      - name: Run Backend Linting
+        if: ${{ always() }}
+        working-directory: ./Backend
+        run: >
+          dotnet format
+          --severity info
+          --verify-no-changes
+          1>&2
+
+  integrate-backend:
+    needs: build-backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run Endpoint Tests
+        working-directory: ./Backend
+        run: >
+          dotnet test
+          --filter "TestCategory=Endpoint"
+          1>&2
+        background: true
+
+  integrate-frontend:
+    needs: build-frontend
+    runs-on: ubuntu-latest
+
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      
+      - name: Install Playwright
+        working-directory: ./Frontend
+        run: npm ci
+      
+      - name: Run Playwright Tests
+        working-directory: ./Frontend
+        run: npm test 1>&2

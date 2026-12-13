@@ -8,6 +8,7 @@ public class Tests
     }
 
     [Test]
+    [Category("Unit")]
     public void Test1()
     {
         Assert.Pass();
