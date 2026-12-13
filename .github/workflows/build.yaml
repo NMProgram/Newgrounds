@@ -1,7 +1,7 @@
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
 
 jobs:
   install:
@@ -38,6 +38,7 @@ jobs:
         run: >
           dotnet format 
           --no-restore
+          --severity info
           -v diag
           --verify-no-changes
         background: true
@@ -53,7 +54,7 @@ jobs:
           --no-build
           --filter "TestCategory=Unit"
           --logger html
-          --results-directory TestResults
+          --results-directory ../TestResults
       
       - name: Upload Test Results
         if: ${{ failure() }}
