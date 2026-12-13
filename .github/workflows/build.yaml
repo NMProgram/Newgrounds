@@ -10,9 +10,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      
-      - name: Create Artifact Directory
-        run: mkdir Results
 
       - name: Install .NET
         uses: actions/setup-dotnet@v6
@@ -46,8 +43,7 @@ jobs:
           dotnet test
           --no-build
           --filter "TestCategory=Unit"
-          --logger html
-          --results-directory ../Results
+          1>&2
   
   build-frontend:
     needs: install
@@ -83,7 +79,7 @@ jobs:
       
       - name: Run Frontend Linting
         working-directory: ./Frontend
-        run: npm run lint &> ../Results/eslint-results.txt
+        run: npm run lint 1>&2
       
       - name: Run Backend Linting
         if: ${{ always() }}
@@ -91,8 +87,8 @@ jobs:
         run: >
           dotnet format
           --severity info
-          -v diag
-          &> ../Results/dotnet-format-results.txt
+          --verify-no-changes
+          1>&2
 
   integrate-backend:
     needs: build-backend
@@ -107,8 +103,7 @@ jobs:
         run: >
           dotnet test
           --filter "TestCategory=Endpoint"
-          --logger html
-          --results-directory ../Results
+          1>&2
         background: true
 
   integrate-frontend:
@@ -129,17 +124,4 @@ jobs:
       
       - name: Run Playwright Tests
         working-directory: ./Frontend
-        run: |
-          npm test
-          mv test-results/* ../Results
-
-  upload:
-    needs: [integrate-frontend, integrate-backend]
-    if: ${{ failure() }}
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Upload All Test Results
-        uses: actions/upload-artifact@v7
-        with:
-          path: ./Results
+        run: npm test 1>&2
