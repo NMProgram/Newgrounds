@@ -10,6 +10,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      
+      - name: Create Artifact Directory
+        run: mkdir Results
 
       - name: Install .NET
         uses: actions/setup-dotnet@v6
@@ -131,6 +134,7 @@ jobs:
           mv test-results/* ../Results
 
   upload:
+    needs: [integrate-frontend, integrate-backend]
     if: ${{ failure() }}
     runs-on: ubuntu-latest
 
