@@ -44,13 +44,7 @@ jobs:
           --no-build
           --filter "TestCategory=Unit"
           --logger html
-          --results-directory ../TestResults
-      
-      - name: Upload Test Results
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@v7
-        with:
-          path: ./TestResults
+          --results-directory ../Results
   
   build-frontend:
     needs: install
@@ -83,13 +77,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
       
-      - name: Run Linters
-        uses: super-linter/super-linter@v9.0.0
-
+      - name: Run Frontend Linting
+        working-directory: ./Frontend
+        run: npm run lint &> ../Results/eslint-results.txt
+      
+      - name: Run Backend Linting
+        if: ${{ always() }}
+        working-directory: ./Backend
+        run: >
+          dotnet format
+          --severity info
+          -v diag
+          &> ../Results/dotnet-format-results.txt
 
   integrate-backend:
     needs: build-backend
@@ -105,15 +105,8 @@ jobs:
           dotnet test
           --filter "TestCategory=Endpoint"
           --logger html
-          --results-directory TestResults
+          --results-directory ../Results
         background: true
-      
-      - name: Upload Endpoint Test Results
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@v7
-        with:
-          path: ./TestResults
-      
 
   integrate-frontend:
     needs: build-frontend
@@ -133,10 +126,16 @@ jobs:
       
       - name: Run Playwright Tests
         working-directory: ./Frontend
-        run: npm test
-      
-      - name: Upload Playwright Test Results
-        if: ${{ failure() }}
+        run: |
+          npm test
+          mv test-results/* ../Results
+
+  upload:
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Upload All Test Results
         uses: actions/upload-artifact@v7
         with:
-          path: ./test-results
+          path: ./Results
