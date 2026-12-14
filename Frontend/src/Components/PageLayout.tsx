@@ -1,12 +1,10 @@
-import { Link, Outlet } from "react-router"
+import { Outlet } from "react-router"
+import Header from "./Header"
 
 export default function PageLayout() {
   return (
     <>
-      <header>
-        <Link to="/">Newgrounds</Link>
-        <Link to="/signup">Register</Link>
-      </header>
+      <Header />
       <main>
         <Outlet />
       </main>
