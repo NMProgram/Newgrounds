@@ -15,7 +15,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci
 RUN chown node:node /app/node_modules
 
 # Copy necessary frontend files
-COPY ./public ./configs/vite.config.ts .
+COPY ./public .
 COPY ./src ./src
 
 # Set non-root user
