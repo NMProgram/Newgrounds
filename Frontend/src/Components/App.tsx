@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router"
-import "./index.css"
+import "../Styling/index.css"
 
 function App() {
   return (
