@@ -5,7 +5,7 @@
     "jsx": "react-jsx", // allow React JSX elements
     "outDir": "dist", // set output dir to dist for build results
     "allowJs": false, // never allow JS imports
-    "types": ["vite/client"],
+    "types": ["vite/client"], // allow importing CSS
   },
   "include": ["src"]
 }
