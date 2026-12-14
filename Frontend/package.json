@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build public/",
     "lint": "eslint ./configs && editorconfig-checker",
     "preview": "vite preview",
     "jest": "jest --config ./tests/jest/jest.config.js --collect-coverage",
