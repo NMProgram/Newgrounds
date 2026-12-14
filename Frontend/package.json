@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint . && editorconfig-checker",
+    "lint": "eslint ./configs && editorconfig-checker",
     "preview": "vite preview",
-    "jest": "jest ./tests/jest --collect-coverage",
+    "jest": "jest --config ./tests/jest/jest.config.js --collect-coverage",
     "test": "npx playwright test ./tests/playwright"
   },
   "dependencies": {
