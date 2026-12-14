@@ -37,7 +37,7 @@ services:
   frontend:
     build:
       context: ./Frontend
-      dockerfile: ./Dockerfile.dev
+      dockerfile: ./Dockerfile
     container_name: frontend
     ports:
       - ${VITE_PORT}:5173
