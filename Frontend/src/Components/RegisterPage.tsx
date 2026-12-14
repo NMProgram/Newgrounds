@@ -1,23 +1,22 @@
+import Field from "./Field";
+
 export default function RegisterPage() {
   return (
     <div className="registerPage">
       <h1>Sign Up</h1>
-  
+
       <form>
-        <p className="input">
-          <label htmlFor='username'>Username: </label>
-          <input type="text" id='username' name='username' minLength={3} maxLength={64} required />
-        </p>
+        <Field label='Username: '>
+          {(id: string) => <input type='text' id={id} name='username' minLength={3} maxLength={64} required />}
+        </Field>
 
-        <p className="input">
-          <label htmlFor='password'>Password: </label>
-          <input type='password' id='password' name='password' minLength={15} maxLength={64} required />
-        </p>
+        <Field label='Password: '>
+          {(id: string) => <input type='password' id={id} name='password' minLength={15} maxLength={64} required />}
+        </Field>
 
-        <p className="input">
-          <label htmlFor='confirm'>Confirm Password: </label>
-          <input type='password' id='confirm' name='confirm' minLength={15} maxLength={64} required />
-        </p>
+        <Field label='Confirm Password: '>
+          {(id: string) => <input type='password' id={id} name='confirm' required />}
+        </Field>
 
         <button type='submit'>Submit</button>
       </form>
