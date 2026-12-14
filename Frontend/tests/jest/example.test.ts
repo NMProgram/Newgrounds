@@ -1,16 +1,5 @@
-import { expect, test } from "@jest/globals"
+import { test, expect } from "@jest/globals"
 
-function sum(a: number, b: number)
-{
-  return a + b;
-}
-
-test('adds a + b', () => {
-  const a: number = 1
-  const b: number = 2
-  const exp: number = 3
-
-  const value = sum(a, b);
-
-  expect(exp).toEqual(value);
+test('template', () => {
+  expect(true).toBe(true);
 })
