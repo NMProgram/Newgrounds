@@ -1,8 +1,14 @@
+import { Routes, Route } from "react-router"
+import "./index.css"
+
 function App() {
   return (
-    <>
-      <h1>Hello!</h1>
-    </>
+    <Routes>
+      <Route path="/">
+        <Route index element={null}/>
+        <Route path="*" element={null}/>
+      </Route>
+    </Routes>
   )
 }
 
