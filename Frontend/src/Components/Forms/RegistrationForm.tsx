@@ -19,42 +19,45 @@ export function RegistrationForm() {
     console.log(req);
   }
 
+  const username = (id: string) => 
+    <input
+      type='text'
+      id={id}
+      name='username'
+      value={req.name ?? ''}
+      minLength={3}
+      maxLength={64}
+      required
+      onChange={(e) => setReq({ ...req, name: e.target.value })} 
+    />
+  
+  const password = (id: string) =>
+    <input
+      type='password'
+      id={id}
+      name='password'
+      value={req.password ?? ''}
+      minLength={15}
+      maxLength={64}
+      required
+      onChange={(e) => setReq({ ...req, password: e.target.value })} 
+    />
+
+  const confirmPass = (id: string) =>
+    <input
+      type='password'
+      id={id}
+      name='confirm'
+      value={req.confirmPass ?? ''}
+      required
+      onChange={(e) => setReq({ ...req, confirmPass: e.target.value })} 
+    />
+
   return (
     <form onSubmit={handleSubmit}>
-      <Field label='Username: '>
-        {(id: string) => <input
-          type='text'
-          id={id}
-          name='username'
-          value={req.name ?? ''}
-          minLength={3}
-          maxLength={64}
-          required
-          onChange={(e) => setReq({ ...req, name: e.target.value })} />}
-      </Field>
-
-      <Field label='Password: '>
-        {(id: string) => <input
-          type='password'
-          id={id}
-          name='password'
-          value={req.password ?? ''}
-          minLength={15}
-          maxLength={64}
-          required
-          onChange={(e) => setReq({ ...req, password: e.target.value })} />}
-      </Field>
-
-      <Field label='Confirm Password: '>
-        {(id: string) => <input
-          type='password'
-          id={id}
-          name='confirm'
-          value={req.confirmPass ?? ''}
-          required
-          onChange={(e) => setReq({ ...req, confirmPass: e.target.value })} />}
-      </Field>
-
+      <Field label='Username: '>{username}</Field>
+      <Field label='Password: '>{password}</Field>
+      <Field label='Confirm Password: '>{confirmPass}</Field>
       <button type='submit'>Submit</button>
     </form>
   );
