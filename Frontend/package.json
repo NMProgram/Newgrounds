@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build public/",
-    "lint": "eslint ./configs && editorconfig-checker",
+    "lint": "eslint --config ./configs/eslint.config.js && editorconfig-checker",
     "preview": "vite preview",
     "jest": "jest --config ./tests/jest/jest.config.js --collect-coverage",
     "test": "npx playwright test ./tests/playwright"
