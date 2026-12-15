@@ -1,11 +1,7 @@
 import React, { useState } from "react";
 import Field from "../Forms/Field";
-
-type Signup = {
-  name: string | null;
-  password: string | null;
-  confirm: string | null;
-};
+import { handleChange } from "../../TypeScript/ReactUtils";
+import { Signup, validate } from "../../TypeScript/Signup";
 
 export function RegistrationForm() {
   const [req, setReq] = useState<Signup>({
@@ -16,27 +12,14 @@ export function RegistrationForm() {
 
   const [error, setError] = useState<string | null>(null);
 
-  function validate(req: Signup) {
-    if (req.password !== req.confirm) {
-      setError("Passwords do not match.")
-    } 
-    else {
-      return true;
-    }
-  }
-
-  function handleInput(event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
-    const { name, value } = event.target;
-    setReq(prev => ({
-      ...prev,
-      [name]: value
-    }))
-  }
-
   function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
-    if (validate(req)) {
-      alert("Success!")
+    const err = validate(req);
+    if (err) {
+      setError(err)
+    }
+    else {
+      alert('Success!');
     }
   }
 
@@ -48,7 +31,7 @@ export function RegistrationForm() {
       minLength={3}
       maxLength={64}
       required
-      onChange={handleInput} 
+      onChange={handleChange(setReq)} 
     />
   
   const password = (id: string) =>
@@ -59,7 +42,7 @@ export function RegistrationForm() {
       minLength={15}
       maxLength={64}
       required
-      onChange={handleInput} 
+      onChange={handleChange(setReq)} 
     />
 
   const confirmPass = (id: string) =>
@@ -70,7 +53,7 @@ export function RegistrationForm() {
       minLength={req.password?.length}
       maxLength={req.password?.length}
       required
-      onChange={handleInput} 
+      onChange={handleChange(setReq)} 
     />
 
   return (
