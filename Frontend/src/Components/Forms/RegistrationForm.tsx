@@ -14,9 +14,22 @@ export function RegistrationForm() {
     confirmPass: null
   });
 
+  const [error, setError] = useState<string | null>(null);
+
+  function validate(req: Signup) {
+    if (req.password !== req.confirmPass) {
+      setError("Passwords do not match.")
+    } 
+    else {
+      return true;
+    }
+  }
+
   function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
-    console.log(req);
+    if (validate(req)) {
+      alert("Success!")
+    }
   }
 
   const username = (id: string) => 
@@ -59,6 +72,7 @@ export function RegistrationForm() {
       <Field label='Password: '>{password}</Field>
       <Field label='Confirm Password: '>{confirmPass}</Field>
       <button type='submit'>Submit</button>
+      <p className="error">{error}</p>
     </form>
   );
 }
