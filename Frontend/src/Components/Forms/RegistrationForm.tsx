@@ -4,7 +4,7 @@ import { handleChange } from "../../TypeScript/ReactUtils";
 import { Signup, validate } from "../../TypeScript/Signup";
 
 export function RegistrationForm() {
-  const [req, setReq] = useState<Signup>({
+  const [signup, setSignup] = useState<Signup>({
     name: null,
     password: null,
     confirm: null
@@ -14,7 +14,7 @@ export function RegistrationForm() {
 
   function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
-    const err = validate(req);
+    const err = validate(signup);
     if (err) {
       setError(err)
     }
@@ -31,7 +31,7 @@ export function RegistrationForm() {
       minLength={3}
       maxLength={64}
       required
-      onChange={handleChange(setReq)} 
+      onChange={handleChange(setSignup)} 
     />
   
   const password = (id: string) =>
@@ -42,7 +42,7 @@ export function RegistrationForm() {
       minLength={15}
       maxLength={64}
       required
-      onChange={handleChange(setReq)} 
+      onChange={handleChange(setSignup)} 
     />
 
   const confirmPass = (id: string) =>
@@ -50,10 +50,10 @@ export function RegistrationForm() {
       type='password'
       id={id}
       name='confirm'
-      minLength={req.password?.length}
-      maxLength={req.password?.length}
+      minLength={signup.password?.length}
+      maxLength={signup.password?.length}
       required
-      onChange={handleChange(setReq)} 
+      onChange={handleChange(setSignup)} 
     />
 
   return (
