@@ -1,28 +1,36 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import Field from "../Forms/Field";
 
 type Signup = {
   name: string | null;
   password: string | null;
-  confirmPass: string | null;
+  confirm: string | null;
 };
 
 export function RegistrationForm() {
   const [req, setReq] = useState<Signup>({
     name: null,
     password: null,
-    confirmPass: null
+    confirm: null
   });
 
   const [error, setError] = useState<string | null>(null);
 
   function validate(req: Signup) {
-    if (req.password !== req.confirmPass) {
+    if (req.password !== req.confirm) {
       setError("Passwords do not match.")
     } 
     else {
       return true;
     }
+  }
+
+  function handleInput(event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
+    const { name, value } = event.target;
+    setReq(prev => ({
+      ...prev,
+      [name]: value
+    }))
   }
 
   function handleSubmit(event: React.SubmitEvent) {
@@ -36,12 +44,11 @@ export function RegistrationForm() {
     <input
       type='text'
       id={id}
-      name='username'
-      value={req.name ?? ''}
+      name='name'
       minLength={3}
       maxLength={64}
       required
-      onChange={(e) => setReq({ ...req, name: e.target.value })} 
+      onChange={handleInput} 
     />
   
   const password = (id: string) =>
@@ -49,11 +56,10 @@ export function RegistrationForm() {
       type='password'
       id={id}
       name='password'
-      value={req.password ?? ''}
       minLength={15}
       maxLength={64}
       required
-      onChange={(e) => setReq({ ...req, password: e.target.value })} 
+      onChange={handleInput} 
     />
 
   const confirmPass = (id: string) =>
@@ -61,9 +67,10 @@ export function RegistrationForm() {
       type='password'
       id={id}
       name='confirm'
-      value={req.confirmPass ?? ''}
+      minLength={req.password?.length}
+      maxLength={req.password?.length}
       required
-      onChange={(e) => setReq({ ...req, confirmPass: e.target.value })} 
+      onChange={handleInput} 
     />
 
   return (
