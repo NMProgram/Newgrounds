@@ -1,9 +1,9 @@
 import { Routes, Route } from "react-router"
 import "../Styling/index.css"
-import PageLayout from "./PageLayout"
-import HomePage from "./HomePage"
-import NotFoundPage from "./NotFoundPage"
-import RegisterPage from "./RegisterPage"
+import PageLayout from "./Pages/PageLayout"
+import HomePage from "./Pages/HomePage"
+import NotFoundPage from "./Pages/NotFoundPage"
+import RegisterPage from "./Pages/RegisterPage"
 
 function App() {
   return (
