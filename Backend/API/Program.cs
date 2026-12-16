@@ -1,6 +1,7 @@
 namespace API;
 
 using API.Data.Context;
+using API.Data.Repositories;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +20,7 @@ internal class Program
     {
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
         InjectDbContext(builder);
+        InjectServices(builder);
         return builder.Build();
     }
 
@@ -29,4 +31,7 @@ internal class Program
         
         return builder.Services.AddDbContextFactory<NGContext>(options => options.UseNpgsql(conString));
     }
+
+    private static IServiceCollection InjectServices(WebApplicationBuilder builder) => builder.Services
+    .AddScoped(typeof(IRepository<>), typeof(EFRepository<>));
 }
