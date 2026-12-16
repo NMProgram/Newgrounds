@@ -19,6 +19,6 @@ internal abstract class APIContext : DbContext
     /// <param name="modelBuilder">The model builder used to apply the configurations.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(NGContext).Assembly);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(APIContext).Assembly);
     }
 }
