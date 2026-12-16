@@ -2,6 +2,7 @@ namespace API;
 
 using API.Data.Context;
 using API.Data.Repositories;
+using API.Data.UnitOfWorks;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -33,5 +34,6 @@ internal class Program
     }
 
     private static IServiceCollection InjectServices(WebApplicationBuilder builder) => builder.Services
-    .AddScoped(typeof(IRepository<>), typeof(EFRepository<>));
+    .AddScoped(typeof(IRepository<>), typeof(EFRepository<>))
+    .AddScoped<IUnitOfWork, NGUnitOfWork>();
 }
