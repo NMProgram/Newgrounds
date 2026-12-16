@@ -7,13 +7,13 @@ using Microsoft.EntityFrameworkCore;
 /// <summary>
 /// Represents the Newgrounds DbContext.
 /// </summary>
-internal sealed class NGContext : APIContext
+public class NGContext : APIContext<NGContext>
 {
     /// <summary>
     /// Creates a new instance of the <see cref="NGContext"/> class.
     /// </summary>
     /// <inheritdoc/>
-    internal NGContext(DbContextOptions<APIContext> options) : base(options) { }
+    public NGContext(DbContextOptions<NGContext> options) : base(options) { }
 
     /// <summary>
     /// Gets the rows of the Users table.

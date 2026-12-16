@@ -22,6 +22,7 @@ internal class Program
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
         InjectDbContext(builder);
         InjectServices(builder);
+        
         return builder.Build();
     }
 
@@ -30,7 +31,7 @@ internal class Program
         string conString = builder.Configuration.GetConnectionString("DefaultConnection") 
             ?? throw new InvalidOperationException("No connection string was set.");
         
-        return builder.Services.AddDbContextFactory<NGContext>(options => options.UseNpgsql(conString));
+        return builder.Services.AddDbContext<NGContext>(options => options.UseNpgsql(conString));
     }
 
     private static IServiceCollection InjectServices(WebApplicationBuilder builder) => builder.Services

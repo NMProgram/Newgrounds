@@ -3,10 +3,10 @@ namespace API.Data.Repositories;
 using Context;
 
 /// <summary>
-/// Represents a collection of methods for querying an <see cref="APIContext"/>
+/// Represents a collection of methods for querying an <see cref="NGContext"/>
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity class.</typeparam>
-internal interface IRepository<TEntity>
+public interface IRepository<TEntity>
 where TEntity : class
 {
     /// <summary>

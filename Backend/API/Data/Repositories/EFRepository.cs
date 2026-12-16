@@ -5,19 +5,19 @@ using Context;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 /// <summary>
-/// Represents a generic EF Core repository for querying an <see cref="APIContext"/>.
+/// Represents a generic EF Core repository for querying an <see cref="NGContext"/>.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity class.</typeparam>
-internal sealed class EFRepository<TEntity> : IRepository<TEntity>
+public sealed class EFRepository<TEntity> : IRepository<TEntity>
 where TEntity : class
 {
-    private readonly APIContext _context;
+    private readonly NGContext _context;
 
     /// <summary>
     /// Creates a new instance of the <see cref="EFRepository{TEntity}"/> class.
     /// </summary>
-    /// <param name="context">The <see cref="APIContext"/> to inject.</param>
-    internal EFRepository(APIContext context)
+    /// <param name="context">The <see cref="NGContext"/> to inject.</param>
+    public EFRepository(NGContext context)
     {
         _context = context;
     }

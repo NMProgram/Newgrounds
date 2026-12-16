@@ -7,16 +7,16 @@ using API.Data.Repositories;
 /// <summary>
 /// Represents a Newgrounds database transaction.
 /// </summary>
-internal sealed class NGUnitOfWork : IUnitOfWork
+public sealed class NGUnitOfWork : IUnitOfWork
 {
-    private readonly APIContext _context;
+    private readonly NGContext _context;
 
     /// <summary>
     /// Creates a new instance of the <see cref="NGUnitOfWork"/> class.
     /// </summary>
     /// <param name="context">The context to inject into the transaction.</param>
     /// <param name="users">The repository of users to inject.</param>
-    internal NGUnitOfWork(APIContext context, IRepository<User> users)
+    public NGUnitOfWork(NGContext context, IRepository<User> users)
     {
         _context = context;
         Users = users;
