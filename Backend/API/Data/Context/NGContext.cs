@@ -5,12 +5,15 @@ using API.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
-/// Represents the Newgrounds database context.
+/// Represents the Newgrounds DbContext.
 /// </summary>
-internal sealed class NGContext : APIContext<NGContext>
+internal sealed class NGContext : APIContext
 {
+    /// <summary>
+    /// Creates a new instance of the <see cref="NGContext"/> class.
+    /// </summary>
     /// <inheritdoc/>
-    internal NGContext(DbContextOptions<NGContext> options) : base(options) { }
+    internal NGContext(DbContextOptions<APIContext> options) : base(options) { }
 
     /// <summary>
     /// Gets the rows of the Users table.

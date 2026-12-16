@@ -3,7 +3,7 @@ namespace API.Data.Repositories;
 using Context;
 
 /// <summary>
-/// Represents a collection of methods for querying an <see cref="APIContext{TContext}"/>
+/// Represents a collection of methods for querying an <see cref="APIContext"/>
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity class.</typeparam>
 internal interface IRepository<TEntity>
