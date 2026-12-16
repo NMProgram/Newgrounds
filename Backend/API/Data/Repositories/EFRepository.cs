@@ -2,11 +2,13 @@ namespace API.Data.Repositories;
 
 using Context;
 
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+
 /// <summary>
-/// Represents a generic EF Core repository for querying the <see cref="APIContext"/>.
+/// Represents a generic EF Core repository for querying an <see cref="APIContext"/>.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity class.</typeparam>
-internal class EFRepository<TEntity> : IRepository<TEntity>
+internal sealed class EFRepository<TEntity> : IRepository<TEntity>
 where TEntity : class
 {
     private readonly APIContext _context;
@@ -21,13 +23,15 @@ where TEntity : class
     }
 
     /// <inheritdoc/>
-    public Task<TEntity> Add(TEntity entity)
+    public async Task<TEntity> Add(TEntity entity)
     {
-        throw new NotImplementedException();
+        EntityEntry<TEntity> entry = await _context.AddAsync(entity);
+        return entry.Entity;
     }
 
-    public Task<TEntity?> Find(params object[] keys)
+    /// <inheritdoc/>
+    public async Task<TEntity?> Find(params object[] keys)
     {
-        throw new NotImplementedException();
+        return await _context.FindAsync<TEntity>(keys);
     }
 }
